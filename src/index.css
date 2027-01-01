@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-warm-100 text-warm-900 antialiased;
+  }
+  html.dark body {
+    @apply bg-warm-950 text-warm-100;
+  }
+  /* Safety net: bare <button> elements also meet the 44px minimum. */
+  button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+@layer components {
+  /* Requirement 9.1: every primary tap target is at least 44px tall and wide. */
+  .tap-target {
+    @apply inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-lg px-4 text-sm font-semibold;
+  }
+
+  .btn-primary {
+    @apply tap-target bg-accent-600 text-white shadow-sm transition-colors hover:bg-accent-700 active:bg-accent-800;
+  }
+
+  .btn-secondary {
+    @apply tap-target border border-warm-300 bg-white text-warm-800 transition-colors hover:bg-warm-100 dark:border-warm-700 dark:bg-warm-900 dark:text-warm-100 dark:hover:bg-warm-800;
+  }
+
+  .card {
+    @apply rounded-lg border border-warm-200 bg-white p-4 shadow-sm dark:border-warm-800 dark:bg-warm-900;
+  }
+
+  .field {
+    @apply min-h-[44px] w-full rounded-lg border border-warm-300 bg-white px-3 text-base text-warm-900 dark:border-warm-700 dark:bg-warm-950 dark:text-warm-100;
+  }
+}
+
+/* Dashboard van: drives in from the left, slows down and stops. */
+@keyframes van-arrive {
+  from { transform: translateX(-100vw); }
+  to { transform: translateX(0); }
+}
+@keyframes van-wheel {
+  from { transform: rotate(-1440deg); }
+  to { transform: rotate(0); }
+}
+.van-arrive { animation: van-arrive 2.2s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+.van-wheel { animation: van-wheel 2.2s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .van-arrive, .van-wheel { animation-duration: 1ms; }
+}
