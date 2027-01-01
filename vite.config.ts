@@ -2,10 +2,6 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 
-// Neutral slate theme; the header and splash use navy.
-const THEME_COLOR = '#131c2e'; // matches the app header
-const BACKGROUND_COLOR = '#f4f6f8';
-
 export default defineConfig({
   plugins: [
     react(),
@@ -13,40 +9,28 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['icons/icon-192.png', 'icons/icon-512.png'],
       manifest: {
-        id: '/',
         name: 'Eeco Van Manager',
         short_name: 'Eeco Manager',
-        description:
-          'Offline-first business manager for a school transport and office pickup/drop van service.',
-        lang: 'en-IN',
-        dir: 'ltr',
+        description: 'School van & office trips manager',
+        theme_color: '#10b981',
+        background_color: '#fafaf9',
         display: 'standalone',
-        orientation: 'portrait',
-        start_url: '/#/dashboard',
+        start_url: '/',
         scope: '/',
-        background_color: BACKGROUND_COLOR,
-        theme_color: THEME_COLOR,
         icons: [
           {
-            src: 'icons/icon-192.png',
+            src: '/icons/icon-192.png',
             sizes: '192x192',
             type: 'image/png',
-            purpose: 'maskable',
+            purpose: 'any maskable',
           },
           {
-            src: 'icons/icon-512.png',
+            src: '/icons/icon-512.png',
             sizes: '512x512',
             type: 'image/png',
-            purpose: 'maskable',
+            purpose: 'any maskable',
           },
         ],
-      },
-      workbox: {
-        // Precache the built shell; the app makes no network calls at
-        // runtime, so no runtime caching strategies are configured.
-        globPatterns: ['**/*.{js,css,html,png,svg,woff2}'],
-        navigateFallback: 'index.html',
-        navigateFallbackDenylist: [/sw\.js$/, /manifest\.webmanifest$/, /workbox-/],
       },
     }),
   ],
