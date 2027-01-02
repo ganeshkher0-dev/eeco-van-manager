@@ -15,7 +15,7 @@ export default defineConfig({
         theme_color: '#10b981',
         background_color: '#fafaf9',
         display: 'standalone',
-        start_url: '/',
+        start_url: '/#/dashboard',
         scope: '/',
         icons: [
           {
@@ -23,6 +23,12 @@ export default defineConfig({
             sizes: '192x192',
             type: 'image/png',
             purpose: 'any',
+          },
+          {
+            src: '/icons/icon-192.png',
+            sizes: '192x192',
+            type: 'image/png',
+            purpose: 'maskable',
           },
           {
             src: '/icons/icon-512.png',
